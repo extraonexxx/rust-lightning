@@ -48,6 +48,14 @@ Crates
 7. [lightning-rapid-gossip-sync](./lightning-rapid-gossip-sync)
   Client for rapid gossip graph syncing, aimed primarily at mobile clients.
 
+When choosing a Bitcoin RPC endpoint for `lightning-block-sync`, check
+the oldest block your node needs to replay. For the same block hash,
+try `getblockheader` and then `getblock` with verbosity `0`. The
+[`RpcClient`](./lightning-block-sync/src/rpc.rs) needs the serialized
+block for `get_block`, so a successful header request only checks part
+of the path. If you compare Bitcoin APIs on [Chain.Love](https://bitcoin.chain.love/toolbox/apis),
+verify both methods and the required history with the provider.
+
 About
 -----------
 LDK/`rust-lightning` is a generic library that allows you to build a Lightning
